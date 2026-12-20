@@ -1,62 +1,133 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grid repeater with numbers</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДОФАМИН</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#ff00aa;color:#000;overflow-x:hidden}
+.screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 20px;text-align:center;position:relative;overflow:hidden}
+h1{font-size:clamp(44px,9vw,110px);text-transform:uppercase;letter-spacing:4px;position:relative;z-index:2;line-height:1}
+p{font-size:clamp(16px,2vw,22px);max-width:650px;margin:20px 0 30px;position:relative;z-index:2;font-weight:bold}
+.btn{display:inline-block;padding:16px 44px;background:#000;color:#ff0;text-decoration:none;border-radius:50px;font-weight:bold;font-size:18px;position:relative;z-index:2;border:3px solid #0ff}
+.shape{position:absolute;z-index:1}
+
+.hero{background:#00e5ff}
+.hero h1{color:#fff;text-shadow:6px 6px 0 #000,-4px -4px 0 #ff00aa}
+.c1{width:220px;height:220px;background:#ff0;border-radius:50%;top:8%;left:6%;transform:rotate(15deg)}
+.s1{width:180px;height:180px;background:#ff00aa;bottom:8%;right:8%;transform:rotate(35deg);border:5px solid #000}
+.t1{width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:170px solid #00ff55;top:14%;right:12%;transform:rotate(-25deg)}
+.t2{width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:140px solid #ff3b00;bottom:12%;left:10%;transform:rotate(140deg)}
+.s2{width:120px;height:120px;background:#000;top:42%;left:42%;transform:rotate(45deg)}
+
+.s2sec{background:#ffe600}
+.s2sec h1{color:#ff00aa;text-shadow:5px 5px 0 #00e5ff}
+.c2{width:260px;height:260px;background:#ff00aa;border-radius:50%;top:-60px;right:-60px;border:8px solid #00ff55}
+.s3{width:200px;height:200px;background:#00e5ff;bottom:-40px;left:-40px;transform:rotate(20deg);border:6px solid #000}
+.t3{width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:160px solid #ff3b00;top:18%;left:8%;transform:rotate(45deg)}
+
+.s3sec{background:#ff3b00}
+.s3sec h1{color:#ff0;text-shadow:6px 6px 0 #000}
+.c3{width:180px;height:180px;background:#00e5ff;border-radius:50%;bottom:10%;left:10%;border:8px solid #ff0}
+.s4{width:150px;height:150px;background:#ff00aa;top:12%;right:10%;transform:rotate(-20deg)}
+.t4{width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:190px solid #00ff55;top:30%;right:26%;transform:rotate(90deg)}
+
+.s4sec{background:#7c00ff}
+.s4sec h1{color:#ff0;text-shadow:6px 6px 0 #ff00aa}
+.c4{width:240px;height:240px;background:#ff0;border-radius:50%;top:20%;left:6%;border:10px solid #00ff55}
+.s5{width:160px;height:160px;background:#00e5ff;bottom:12%;right:12%;transform:rotate(45deg);border:6px solid #000}
+.t5{width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:170px solid #ff3b00;bottom:8%;left:32%;transform:rotate(-60deg)}
+
+.s5sec{background:#00ff55}
+.s5sec h1{color:#ff00aa;text-shadow:5px 5px 0 #000}
+.c5{width:200px;height:200px;background:#ff3b00;border-radius:50%;top:10%;right:10%;border:8px solid #7c00ff}
+.s6{width:190px;height:190px;background:#ffe600;bottom:10%;left:8%;transform:rotate(30deg);border:6px solid #000}
+.t6{width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:160px solid #ff00aa;top:35%;left:24%;transform:rotate(120deg)}
+
+.s6sec{background:#ff00aa}
+.s6sec h1{color:#00e5ff;text-shadow:6px 6px 0 #ff0}
+.c6{width:160px;height:160px;background:#ff0;border-radius:50%;top:14%;left:12%;border:8px solid #000}
+.s7{width:140px;height:140px;background:#00ff55;bottom:14%;right:14%;transform:rotate(15deg)}
+.t7{width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:170px solid #00e5ff;top:26%;right:22%;transform:rotate(-40deg)}
+
+.s7sec{background:#000}
+.s7sec h1{color:#ff0;text-shadow:0 0 20px #ff00aa,6px 6px 0 #00e5ff}
+.c7{width:200px;height:200px;background:#ff00aa;border-radius:50%;bottom:10%;left:10%;border:8px solid #ff0}
+.s8{width:170px;height:170px;background:#00e5ff;top:12%;right:10%;transform:rotate(40deg);border:6px solid #00ff55}
+.t8{width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:190px solid #ff3b00;top:28%;left:30%;transform:rotate(75deg)}
+
+.footer{min-height:35vh;background:#111;color:#aaa}
+.footer .c8{width:120px;height:120px;background:#ff00aa;border-radius:50%;top:10%;left:12%;border:5px solid #ff0}
+.footer .s9{width:100px;height:100px;background:#00ff55;bottom:12%;right:12%;transform:rotate(20deg)}
+</style>
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="header-inner">
-            <div class="logo">logo</div>
+<section class="screen hero">
+<div class="shape c1"></div>
+<div class="shape s1"></div>
+<div class="shape t1"></div>
+<div class="shape t2"></div>
+<div class="shape s2"></div>
+<h1>ДОФАМИН</h1>
+<p>Галлюцинация цвета и геометрии. Скролль вниз - будет ярче.</p>
+<a href="#s2" class="btn">ПОЕХАЛИ</a>
+</section>
 
-            <button class="menu-icon" type="button" aria-label="Меню" disabled>
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+<section class="screen s2sec" id="s2">
+<div class="shape c2"></div>
+<div class="shape s3"></div>
+<div class="shape t3"></div>
+<h1>КРУГИ</h1>
+<p>Круг - это бесконечность. Здесь она вращается и светится.</p>
+</section>
 
-    <main class="main-section">
-        <div class="shape"></div>
+<section class="screen s3sec">
+<div class="shape c3"></div>
+<div class="shape s4"></div>
+<div class="shape t4"></div>
+<h1>КВАДРАТЫ</h1>
+<p>Ровные углы под разными углами. Четыре стороны - четыре вспышки.</p>
+</section>
 
-        <section class="cards">
-            <article class="card">
-                <h2>01</h2>
-                <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </article>
+<section class="screen s4sec">
+<div class="shape c4"></div>
+<div class="shape s5"></div>
+<div class="shape t5"></div>
+<h1>ТРЕУГОЛЬНИКИ</h1>
+<p>Три точки - и уже форма. Три цвета - и уже вайб.</p>
+</section>
 
-            <article class="card">
-                <h2>02</h2>
-                <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </article>
+<section class="screen s5sec">
+<div class="shape c5"></div>
+<div class="shape s6"></div>
+<div class="shape t6"></div>
+<h1>ВСЁ ВМЕСТЕ</h1>
+<p>Фигуры накладываются, цвета спорят, мозг получает дозу.</p>
+</section>
 
-            <article class="card">
-                <h2>03</h2>
-                <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </article>
+<section class="screen s6sec">
+<div class="shape c6"></div>
+<div class="shape s7"></div>
+<div class="shape t7"></div>
+<h1>ЕЩЁ ЯРЧЕ</h1>
+<p>Каждый экран - новый цвет фона. Никакого покоя.</p>
+</section>
 
-            <article class="card">
-                <h2>04</h2>
-                <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </article>
+<section class="screen s7sec">
+<div class="shape c7"></div>
+<div class="shape s8"></div>
+<div class="shape t8"></div>
+<h1>ГАЛЛЮЦИНАЦИЯ</h1>
+<p>Круги, квадраты, треугольники - всё под разными углами.</p>
+</section>
 
-            <article class="card">
-                <h2>05</h2>
-                <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </article>
-
-            <article class="card">
-                <h2>06</h2>
-                <p>Sample text. Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </article>
-        </section>
-    </main>
-
-    <footer class="site-footer"></footer>
+<footer class="screen footer">
+<div class="shape c8"></div>
+<div class="shape s9"></div>
+<p>© 2026 ДОФАМИН</p>
+</footer>
 
 </body>
 </html>
